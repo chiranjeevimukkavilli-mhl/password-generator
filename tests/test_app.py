@@ -1,4 +1,4 @@
-"""The page: the three use cases and their error flows, as a user sees them."""
+"""The page: the four use cases and their error flows, as a user sees them."""
 
 import string
 from pathlib import Path
@@ -105,6 +105,37 @@ def test_password_that_cannot_be_checked_shows_an_error_and_no_rating(
     page, password, message
 ):
     check(page, password)
+
+    assert message in page.error[0].value
+    assert not page.success
+    assert not page.warning
+
+
+@pytest.mark.parametrize(
+    ("box", "detail", "reason"),
+    [
+        ("personal_words", "Bruno, Priya", "It contains a word you entered."),
+        ("personal_dates", "14/03/1994", "It contains a date you entered."),
+    ],
+)
+def test_password_with_a_personal_detail_is_not_good_enough(page, box, detail, reason):
+    page.text_input(key=box).input(detail)
+    check(page, "k7#Rm!Priya@1994$")
+
+    assert "not good enough" in page.warning[0].value
+    assert reason in [markdown.value for markdown in page.markdown]
+
+
+@pytest.mark.parametrize(
+    ("box", "detail", "message"),
+    [
+        ("personal_words", "Li", "at least 3 letters or digits"),
+        ("personal_dates", "31/02/1994", "DD/MM/YYYY"),
+    ],
+)
+def test_wrong_personal_detail_shows_an_error_and_no_rating(page, box, detail, message):
+    page.text_input(key=box).input(detail)
+    check(page, "k7#Rm!x2Qp@9vTz$")
 
     assert message in page.error[0].value
     assert not page.success
