@@ -26,21 +26,21 @@ def check(page, password):
 
 def test_page_opens_without_a_password_or_an_error(page):
     assert not page.exception
-    assert not page.text
+    assert not page.code
     assert not page.error
 
 
-def test_generate_shows_a_password_of_16_characters_at_the_start(page):
+def test_generate_shows_a_password_of_16_characters_to_copy(page):
     click(page, "Generate")
 
-    assert len(page.text[0].value) == 16
+    assert len(page.code[0].value) == 16
 
 
 def test_generate_uses_the_chosen_length(page):
     page.slider(key="length").set_value(20)
     click(page, "Generate")
 
-    assert len(page.text[0].value) == 20
+    assert len(page.code[0].value) == 20
 
 
 def test_generate_uses_the_chosen_type_and_allowed_symbols(page):
@@ -49,7 +49,7 @@ def test_generate_uses_the_chosen_type_and_allowed_symbols(page):
     page.text_input(key="allowed_symbols").input("!@#")
     click(page, "Generate")
 
-    assert set(page.text[0].value) <= set(string.digits + "!@#")
+    assert set(page.code[0].value) <= set(string.digits + "!@#")
 
 
 def test_generated_password_shows_its_strength(page):
@@ -64,7 +64,7 @@ def test_generate_without_a_type_shows_an_error_and_no_password(page):
     click(page, "Generate")
 
     assert page.error[0].value == "Choose at least one character type."
-    assert not page.text
+    assert not page.code
 
 
 def test_generate_without_allowed_symbols_shows_an_error_and_no_password(page):
@@ -72,7 +72,7 @@ def test_generate_without_allowed_symbols_shows_an_error_and_no_password(page):
     click(page, "Generate")
 
     assert "Enter the symbols the site allows" in page.error[0].value
-    assert not page.text
+    assert not page.code
 
 
 def test_weak_password_is_not_good_enough_and_gets_tips(page):
