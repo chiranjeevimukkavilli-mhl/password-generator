@@ -7,3 +7,4 @@ Status: **open** (nothing done), **accepted** (agreed, not built), **fixed**, **
 
 | ID | Area | Issue | Status |
 | --- | --- | --- | --- |
+| I-01 | Strength | Digits-only passwords are rated too high: 12 random digits usually score 4, because `zxcvbn` hardly counts which character types are used | deferred: known limit, no second formula |

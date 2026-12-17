@@ -41,6 +41,19 @@ pass through the server, the constitution forbids saving or logging them.
 4 and a random 16-character password scores 4. It also showed two limits we must handle: it
 crashes on an empty password and refuses more than 72 characters.
 
+## 4. When a password is good enough (2026-12-17)
+
+`zxcvbn` scores from 0 to 4 by the number of guesses a password needs.
+
+| Option | For | Against |
+| --- | --- | --- |
+| Score 3 or more (over about 100 million guesses) | `zxcvbn` itself calls 3 "safely unguessable" | Less margin than 4 |
+| Score 4 only (over about 10 billion guesses) | Stricter | In our samples a generated password needed 12 characters instead of 10 |
+
+**Chosen: 3 or more, as the AI recommended.** `Summer2026!` scores 2 and is refused; a generated
+password of 10 characters scores 3 and passes. A generated password of 8 characters scores 2,
+so it shows "Not good enough", which is right.
+
 ## Open
 
 - **Copy to clipboard.** Streamlit can show a copy button, but it cannot tell the app whether
