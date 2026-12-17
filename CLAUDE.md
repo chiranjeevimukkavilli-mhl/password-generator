@@ -1,3 +1,3 @@
 @AGENTS.md
 @CONSTITUTION.md
-@RULES.md
+@coding-standards.md
