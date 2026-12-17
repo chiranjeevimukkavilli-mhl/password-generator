@@ -16,8 +16,8 @@ characters and is still easy to guess.
 
 1. **Generate a password** from a chosen length and chosen character types.
 2. **Follow a site's symbol rule**: use only the symbols the site allows.
-3. **Check strength**: rate a password from "Very weak" to "Very strong", with a warning
-   and tips when it is weak.
+3. **Check strength**: rate a password from "Very weak" to "Very strong", say whether it is
+   good enough, and give a warning and tips when it is not.
 4. **Strength of generated passwords**: every generated password shows its rating.
 
 ## Use cases
@@ -45,7 +45,10 @@ non-English character. No password is made; the page says what is wrong with the
 ### 3. Check a password's strength
 
 1. The user opens "Check strength", types a password and selects "Check".
-2. The page shows the rating, and a warning and tips when there are any.
+2. The page shows the rating and "Good enough" (a score of 3 or 4 out of 4) or "Not good
+   enough" (0 to 2), and a warning and tips when there are any.
+3. The page also says that a strong password is still unsafe if it was leaked or is used on
+   more than one site.
 
 **Error flow:** the password is empty or longer than 72 characters. No rating is shown; the
 page says which limit was broken.
