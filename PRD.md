@@ -19,6 +19,8 @@ characters and is still easy to guess.
 3. **Check strength**: rate a password from "Very weak" to "Very strong", say whether it is
    good enough, and give a warning and tips when it is not.
 4. **Strength of generated passwords**: every generated password shows its rating.
+5. **Find personal details**: refuse a password that contains a name, number or date the user
+   entered about themselves or people close to them.
 
 ## Use cases
 
@@ -53,6 +55,19 @@ non-English character. No password is made; the page says what is wrong with the
 **Error flow:** the password is empty or longer than 72 characters. No rating is shown; the
 page says which limit was broken.
 
+### 4. Check a password against personal details
+
+1. On "Check strength", the user can fill in two optional boxes: words and numbers about them
+   (names, city, phone number) and dates that matter to them (birthdays, a wedding). Several
+   are separated by commas or spaces. They can belong to other people too.
+2. The user types a password and selects "Check".
+3. If the password contains one of them, the page shows "Not good enough", however long the
+   password is, and says whether it was a word or a date. Capitals and punctuation do not
+   matter. A date is found as day and month, month and day, or year.
+
+**Error flow:** a word has fewer than 3 letters or digits, or a date does not exist or is not
+written as DD/MM/YYYY. No rating is shown; the page says what to correct.
+
 ## Out of scope
 
 - Saving passwords. That needs a master password, encryption and recovery, which is a
@@ -63,5 +78,5 @@ page says which limit was broken.
 
 ## Done when
 
-- The three use cases and their error flows work on the page.
+- The four use cases and their error flows work on the page.
 - At least 20 tests pass, locally and on every pull request.

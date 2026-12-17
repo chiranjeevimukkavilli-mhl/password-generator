@@ -28,7 +28,8 @@ them with judgement: when a rule makes the code worse, say so and ask.
 11. Limits and messages are named constants.
 12. Check input once, where it enters the logic, and raise `PasswordError`. `app.py` shows
     its message.
-13. A message says what is wrong and how to fix it, and never contains the password.
+13. A message says what is wrong and how to fix it, and never contains the password or a
+    personal detail.
 14. Never hide an exception. Catch specific types only, and keep the cause (`raise ... from`).
 
 ## Files and comments

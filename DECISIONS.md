@@ -64,3 +64,23 @@ so it shows "Not good enough", which is right.
 
 **Chosen: the code box, as the AI recommended.** It is one line of Python, and the password can
 still be selected by hand if the button fails.
+
+## 6. How to find personal details in a password (2026-12-17)
+
+My idea: a password made from names and birthdays is easy to guess for anyone who knows the
+person. We tried the options with a made-up person, Priya Sharma, born 14/03/1994.
+
+| Option | `Sharma14031994` | `PriyaSharma1994` |
+| --- | --- | --- |
+| Only `zxcvbn`, with the details given to it | Refused | Accepted |
+| Django's similarity validator | Refused | Accepted, and it needs a whole web framework |
+| Our own rule: does the password contain a detail? | Refused | Refused |
+
+**Chosen: our own rule, on top of `zxcvbn`, as the AI recommended.** `zxcvbn` still gets the
+words, because it spots swaps such as `Pr1y@Sh@rma`, which our rule does not.
+
+We also considered refusing every name in a library of names. `zxcvbn` already knows about
+14,700 names, and short names hide in normal words ("Ann" in "channel"), so good passwords
+would be refused. Only what the user enters is refused.
+
+The first principle in the constitution now covers personal details too.
