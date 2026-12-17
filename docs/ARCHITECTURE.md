@@ -5,7 +5,7 @@ Describes the code as it is, and is updated when the code changes. The plan is i
 
 ## Today
 
-There is no page yet, only the logic for use case 1.
+There is no page yet, only the logic for use cases 1 and 2.
 
 | File in `password_tools/` | Holds |
 | --- | --- |
@@ -15,7 +15,9 @@ There is no page yet, only the logic for use case 1.
 
 How a password is made:
 
-1. Refuse a length outside 8 to 64, or no chosen type.
+1. Refuse a length outside 8 to 64, or no chosen type. When symbols are chosen, also refuse an
+   empty list of allowed symbols, or one with anything but keyboard symbols
+   (`string.punctuation`). A symbol typed twice counts once.
 2. Pick one character of every chosen type, so none is missing.
 3. Fill up to the length from all chosen types together.
 4. Shuffle, so the types do not always come in the same order.
@@ -34,5 +36,4 @@ Tried on 2026-12-17 with Python 3.12.
 
 ## Not verified
 
-The allowed symbols are not checked yet: an empty list with "Symbols" chosen ends in an
-`IndexError`. Use case 2 adds the check.
+Nothing known.
