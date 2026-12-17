@@ -1,0 +1,3 @@
+@AGENTS.md
+@CONSTITUTION.md
+@RULES.md
