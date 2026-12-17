@@ -52,8 +52,8 @@ def show_generator() -> None:
     except PasswordError as error:
         st.error(str(error))
         return
-    # Plain text, because st.write would read symbols such as * and $ as formatting.
-    st.text(password)
+    # A code box has a copy button and does not read * or $ as formatting.
+    st.code(password, language=None, wrap_lines=True)
     show_strength(check_strength(password))
 
 

@@ -54,8 +54,13 @@ crashes on an empty password and refuses more than 72 characters.
 password of 10 characters scores 3 and passes. A generated password of 8 characters scores 2,
 so it shows "Not good enough", which is right.
 
-## Open
+## 5. How to copy a password (2026-12-17)
 
-- **Copy to clipboard.** Streamlit can show a copy button, but it cannot tell the app whether
-  copying worked, and cannot clear the clipboard later. To be discussed after the three use
-  cases work.
+| Option | For | Against |
+| --- | --- | --- |
+| Plain text, selected by hand | Nothing to build | Awkward; `l`, `I` and `1` look alike |
+| Streamlit's code box | Built-in copy button and a clearer font | The app cannot tell whether copying worked, or clear the clipboard later |
+| Our own button | Could show an error and clear the clipboard | Needs JavaScript |
+
+**Chosen: the code box, as the AI recommended.** It is one line of Python, and the password can
+still be selected by hand if the button fails.
