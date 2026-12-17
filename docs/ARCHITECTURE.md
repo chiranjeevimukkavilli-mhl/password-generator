@@ -5,12 +5,14 @@ Describes the code as it is, and is updated when the code changes. The plan is i
 
 ## Today
 
-There is no page yet, only the logic for use cases 1 and 2.
+There is no page yet, only the logic for the three use cases.
 
 | File in `password_tools/` | Holds |
 | --- | --- |
 | `password_options.py` | `PasswordOptions`: the length, the chosen types and the allowed symbols |
 | `password_generator.py` | `generate_password(options)` and the length limits |
+| `strength_checker.py` | `check_strength(password)`, the only file that uses `zxcvbn` |
+| `password_strength.py` | `PasswordStrength`: score, label, warning, tips and whether it is good enough |
 | `password_error.py` | `PasswordError`: input the user can correct |
 
 How a password is made:
@@ -23,6 +25,9 @@ How a password is made:
 4. Shuffle, so the types do not always come in the same order.
 
 All random choices come from `secrets`.
+
+How a password is checked: refuse an empty one or one over 72 characters, then let `zxcvbn`
+score it from 0 to 4. A score of 3 or more is good enough.
 
 ## Findings
 
