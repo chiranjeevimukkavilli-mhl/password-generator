@@ -17,7 +17,8 @@ characters and is still easy to guess.
 1. **Generate a password** from a chosen length and chosen character types.
 2. **Follow a site's symbol rule**: use only the symbols the site allows.
 3. **Check strength**: rate a password from "Very weak" to "Very strong", say whether it is
-   good enough, and give a warning and tips when it is not.
+   good enough, and give a warning and tips when it is not. Common Indian names count as easy to
+   guess.
 4. **Strength of generated passwords**: every generated password shows its rating.
 5. **Find personal details**: refuse a password that contains a name, number or date the user
    entered about themselves or people close to them.
@@ -49,7 +50,10 @@ non-English character. No password is made; the page says what is wrong with the
 1. The user opens "Check strength", types a password and selects "Check".
 2. The page shows the rating and "Good enough" (a score of 3 or 4 out of 4) or "Not good
    enough" (0 to 2), and a warning and tips when there are any.
-3. The page also says that a strong password is still unsafe if it was leaked or is used on
+3. A common Indian name of at least 4 letters makes the password easier to guess, so
+   `Lavanya@123` is "Not good enough". Capitals do not matter. A long random
+   password that happens to contain a name can still be good enough.
+4. The page also says that a strong password is still unsafe if it was leaked or is used on
    more than one site.
 
 **Error flow:** the password is empty or longer than 72 characters. No rating is shown; the
