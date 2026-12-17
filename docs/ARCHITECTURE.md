@@ -5,7 +5,12 @@ Describes the code as it is, and is updated when the code changes. The plan is i
 
 ## Today
 
-There is no page yet, only the logic for the three use cases.
+`app.py` is the page, with one tab to generate a password and one to check a password. It
+reads the form, calls `password_tools/` and shows the result, or the message of a
+`PasswordError`. The page keeps no password: the next action on it clears the result. A typed
+password stays in its box, in the memory of that browser session, until the page is closed.
+
+`.streamlit/config.toml` turns off Streamlit's usage statistics.
 
 | File in `password_tools/` | Holds |
 | --- | --- |
@@ -41,4 +46,5 @@ Tried on 2026-12-17 with Python 3.12.
 
 ## Not verified
 
-Nothing known.
+- The page was tried in Edge on Windows only.
+- It has not been run on a server.
