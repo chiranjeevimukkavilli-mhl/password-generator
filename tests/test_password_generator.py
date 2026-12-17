@@ -1,4 +1,6 @@
-"""Use case 1: generate a password from a length and the chosen character types."""
+"""Use case 1: generate a password from a length and the chosen character types.
+Use case 2: use only the symbols a site allows.
+"""
 
 import string
 
@@ -14,7 +16,14 @@ SYMBOLS = "!@#$%^&*"
 MANY = 200
 
 
-def options(length=16, uppercase=False, lowercase=False, digits=False, symbols=False):
+def options(
+    length=16,
+    uppercase=False,
+    lowercase=False,
+    digits=False,
+    symbols=False,
+    allowed_symbols=SYMBOLS,
+):
     """Options with every type off, so each test names only the types it needs."""
     return PasswordOptions(
         length=length,
@@ -22,7 +31,7 @@ def options(length=16, uppercase=False, lowercase=False, digits=False, symbols=F
         has_lowercase=lowercase,
         has_digits=digits,
         has_symbols=symbols,
-        allowed_symbols=SYMBOLS,
+        allowed_symbols=allowed_symbols,
     )
 
 
@@ -80,3 +89,52 @@ def test_no_chosen_type_is_refused():
 def test_length_outside_the_limits_is_refused(length):
     with pytest.raises(PasswordError, match="Choose a length from 8 to 64."):
         generate_password(all_types(length))
+
+
+def test_password_uses_only_the_symbols_the_site_allows():
+    chosen = options(lowercase=True, symbols=True, allowed_symbols="!@#")
+
+    for _ in range(MANY):
+        symbols = set(generate_password(chosen)) - set(string.ascii_lowercase)
+
+        assert symbols
+        assert symbols <= set("!@#")
+
+
+def test_every_keyboard_symbol_can_be_allowed():
+    password = generate_password(
+        options(symbols=True, allowed_symbols=string.punctuation)
+    )
+
+    assert set(password) <= set(string.punctuation)
+
+
+def test_symbol_typed_many_times_counts_once():
+    password = generate_password(
+        options(length=64, symbols=True, allowed_symbols="!" * 50 + "@")
+    )
+
+    # Counted once each, about 32 of the 64 are "@". Counted 50 to 1, about 1 would be.
+    assert password.count("@") > 10
+
+
+@pytest.mark.parametrize("allowed_symbols", ["", "abc"])
+def test_allowed_symbols_do_not_matter_when_symbols_are_not_chosen(allowed_symbols):
+    password = generate_password(options(digits=True, allowed_symbols=allowed_symbols))
+
+    assert set(password) <= set(string.digits)
+
+
+def test_empty_allowed_symbols_are_refused():
+    with pytest.raises(PasswordError, match="Enter the symbols the site allows"):
+        generate_password(options(symbols=True, allowed_symbols=""))
+
+
+@pytest.mark.parametrize(
+    "allowed_symbols",
+    ["!a", "!1", "! ", "!\u00e9"],
+    ids=["letter", "digit", "space", "non-English"],
+)
+def test_allowed_symbols_with_anything_else_are_refused(allowed_symbols):
+    with pytest.raises(PasswordError, match="can only be keyboard symbols"):
+        generate_password(options(symbols=True, allowed_symbols=allowed_symbols))
