@@ -10,10 +10,14 @@ from password_tools.password_generator import (
 )
 from password_tools.password_options import PasswordOptions
 from password_tools.password_strength import PasswordStrength
+from password_tools.personal_details_parser import parse_personal_details
 from password_tools.strength_checker import check_strength
 
 DEFAULT_LENGTH = 16
 DEFAULT_SYMBOLS = "!@#$%^&*"
+PRIVACY_NOTE = (
+    "Your password and details are used only for this check and never saved."
+)
 REUSE_NOTE = (
     "Even a strong password is unsafe if it was leaked or is used on more than one site."
 )
@@ -60,12 +64,25 @@ def show_generator() -> None:
 def show_checker() -> None:
     with st.form("check_form"):
         password = st.text_input("Password", type="password", key="password_to_check")
+        words = st.text_input(
+            "Words and numbers about you (optional)",
+            placeholder="Names, nicknames, pets, city, phone number",
+            help="Separate them with commas or spaces. Add people close to you too.",
+            key="personal_words",
+        )
+        dates = st.text_input(
+            "Dates that matter to you (optional)",
+            placeholder="DD/MM/YYYY, DD/MM/YYYY",
+            help="Birthdays and other dates, also of people close to you.",
+            key="personal_dates",
+        )
+        st.markdown(PRIVACY_NOTE)
         is_submitted = st.form_submit_button("Check", type="primary")
     if not is_submitted:
         return
 
     try:
-        strength = check_strength(password)
+        strength = check_strength(password, parse_personal_details(words, dates))
     except PasswordError as error:
         st.error(str(error))
         return
