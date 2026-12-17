@@ -28,7 +28,7 @@ characters and is still easy to guess.
 2. The user ticks one or more types: uppercase, lowercase, digits, symbols.
 3. The user selects "Generate".
 4. The page shows a password of that length, with at least one character of every ticked
-   type, and its strength.
+   type, its strength and a button to copy it.
 
 **Error flow:** no type is ticked. No password is made; the page says "Choose at least one
 character type."
@@ -59,7 +59,7 @@ page says which limit was broken.
   different and much larger product.
 - User accounts.
 - Checking whether a password appeared in a data leak.
-- Copying to the clipboard: not decided yet, see "Open" in [DECISIONS.md](DECISIONS.md).
+- Clearing the clipboard after copying, see [DECISIONS.md](DECISIONS.md), entry 5.
 
 ## Done when
 
