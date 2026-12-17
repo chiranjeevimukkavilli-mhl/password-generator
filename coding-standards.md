@@ -1,7 +1,7 @@
-# Rules
+# Coding standards
 
-How code is written here. These are my general coding standards, cut down to what a small
-Python app needs. The reasons behind them are in [CONSTITUTION.md](CONSTITUTION.md). Apply
+The rules file: how code is written here. These are my general coding standards, cut down to
+what a small Python app needs. The reasons behind them are in [CONSTITUTION.md](CONSTITUTION.md). Apply
 them with judgement: when a rule makes the code worse, say so and ask.
 
 ## Design
