@@ -7,8 +7,8 @@ Describes the code as it is, and is updated when the code changes. The plan is i
 
 `app.py` is the page, with one tab to generate a password and one to check a password. It
 reads the form, calls `password_tools/` and shows the result, or the message of a
-`PasswordError`. The page keeps no password: the next action on it clears the result. A typed
-password stays in its box, in the memory of that browser session, until the page is closed.
+`PasswordError`. The page keeps no password: the next action on it clears the result. What the
+user typed stays in its box, in the memory of that browser session, until the page is closed.
 
 `.streamlit/config.toml` turns off Streamlit's usage statistics.
 
@@ -18,6 +18,8 @@ password stays in its box, in the memory of that browser session, until the page
 | `password_generator.py` | `generate_password(options)` and the length limits |
 | `strength_checker.py` | `check_strength(password)`, the only file that uses `zxcvbn` |
 | `password_strength.py` | `PasswordStrength`: score, label, warning, tips and whether it is good enough |
+| `personal_details.py` | `PersonalDetails`: the words and dates the user entered |
+| `personal_details_parser.py` | `parse_personal_details(words, dates)`: reads the two boxes |
 | `password_error.py` | `PasswordError`: input the user can correct |
 
 How a password is made:
@@ -33,6 +35,10 @@ All random choices come from `secrets`.
 
 How a password is checked: refuse an empty one or one over 72 characters, then let `zxcvbn`
 score it from 0 to 4. A score of 3 or more is good enough.
+
+How personal details are used: the password is put in lowercase without punctuation. If it then
+contains an entered word, or an entered date as day and month, month and day, or year, the score
+is at most 2. `zxcvbn` also gets the words, so it finds them with swapped characters.
 
 ## Findings
 
