@@ -82,5 +82,36 @@ words, because it spots swaps such as `Pr1y@Sh@rma`, which our rule does not.
 We also considered refusing every name in a library of names. `zxcvbn` already knows about
 14,700 names, and short names hide in normal words ("Ann" in "channel"), so good passwords
 would be refused. Only what the user enters is refused.
+*Superseded in part on 2026-12-17 by entry 7: known Indian names now lower the score, but a
+name alone still does not refuse a password.*
 
 The first principle in the constitution now covers personal details too.
+
+## 7. Where to get Indian names (2026-12-17)
+
+`Lavanya@123` scored 3 and passed, because `zxcvbn` knows few Indian names. We tried four
+sources with 199 common Indian names (134 first names, 65 surnames), each as `Name@123`.
+Without a list, 56 of them are refused.
+
+| Option | Refused, of 199 | Names | Memory | Licence | Origin |
+| --- | --- | --- | --- | --- | --- |
+| A. `names-dataset` | 197 | 1.7 million | 1.8 GB | MIT or Apache-2.0, its pages differ | Leaked Facebook accounts |
+| B. `global-gender-predictor` | 199 | 4.1 million | 366 MB or more, 7 s to load | MIT, data CC0 | World Gender Name Dictionary of WIPO, many sources |
+| C. Voter list names and Faker's Indian names | 189 | 41,000 | Under 35 MB | CC0 and MIT | Indian voter lists; Faker's own list |
+| D. `indian-names` | 154 | 1,500 | Under 1 MB | BSD-3 | Websites it does not name |
+
+**Chosen: C, as the AI recommended.** I first leaned towards B because it found every name, but
+it needs at least ten times the memory for ten more names. A was out of the question: its data
+was leaked.
+
+The voter list names come from the [data behind `naampy`](https://doi.org/10.7910/DVN/WZGJBM):
+first names with at least 1,000 records each, and nothing about a single person. We keep them as
+a file, because the `naampy` library itself needs PyTorch. The voter list has few surnames, so
+Faker adds them.
+
+The names found in a password are given to `zxcvbn`, which lowers the score. The password is not
+simply refused, so a long random one with a name inside can still be good enough. In our samples
+no random password and no passphrase of three or four words was refused because of this list.
+
+Known limit: ten of the 199 still pass, such as `Ananya@123` and `Gowda@123`. The personal
+details boxes find those when the user enters them.

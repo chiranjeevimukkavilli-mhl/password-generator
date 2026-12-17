@@ -56,6 +56,30 @@ def test_random_password_gets_no_warning_or_tips():
     assert strength.tips == ()
 
 
+@pytest.mark.parametrize(
+    "password", ["Lavanya@123", "lavanya@123", "Chiranjeevi@123", "Kulkarni@123"]
+)
+def test_indian_name_with_a_simple_ending_is_not_good_enough(password):
+    assert not check_strength(password).is_good_enough
+
+
+def test_password_that_is_weak_because_of_a_name_gets_a_warning_about_names():
+    warning = check_strength("Lavanya@123").warning
+
+    assert warning == "Common names and surnames are easy to guess."
+
+
+def test_common_password_that_is_also_a_name_keeps_its_own_warning():
+    assert "commonly used password" in check_strength("Summer2026!").warning
+
+
+def test_random_password_with_an_indian_name_inside_is_good_enough():
+    strength = check_strength("k7#Rm!Lavanya@9vTz$")
+
+    assert strength.is_good_enough
+    assert strength.warning == ""
+
+
 def test_longest_generated_password_can_be_checked():
     longest = PasswordOptions(
         length=MAX_LENGTH,

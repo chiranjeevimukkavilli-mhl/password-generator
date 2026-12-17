@@ -44,4 +44,8 @@ made from them was refused. Two things were hidden by that:
   Most names in the lists are from the United States.
 
 **What I learned:** test the result the user sees, with my own examples, not only the step the AI
-says it checked. The fix is tracked in [docs/ISSUES.md](docs/ISSUES.md), I-03.
+says it checked.
+
+**The fix:** we compared four sources of names, and the app now knows about 40,800 Indian names.
+My name followed by `@123` is refused. The comparison is in [DECISIONS.md](DECISIONS.md), entry 7,
+and what is still missed is in [docs/ISSUES.md](docs/ISSUES.md), I-04.
