@@ -1,14 +1,22 @@
-"""Use case 3: check a password's strength."""
+"""Use case 3: check a password's strength.
+Use case 4: check it against personal details.
+"""
+
+from datetime import date
 
 import pytest
 
 from password_tools.password_error import PasswordError
 from password_tools.password_generator import MAX_LENGTH, generate_password
 from password_tools.password_options import PasswordOptions
+from password_tools.personal_details import PersonalDetails
 from password_tools.strength_checker import check_strength
 
 COMMON_PASSWORD = "Password123!"
 RANDOM_PASSWORD = "k7#Rm!x2Qp@9vTz$"
+
+# A made-up person.
+DETAILS = PersonalDetails(words=("priya", "sharma"), dates=(date(1994, 3, 14),))
 
 
 @pytest.mark.parametrize(
@@ -82,3 +90,54 @@ def test_error_does_not_contain_the_password():
         check_strength(too_long)
 
     assert RANDOM_PASSWORD not in str(error.value)
+
+
+@pytest.mark.parametrize(
+    "password",
+    ["k7#Rm!Priya@9vTz$", "k7#Rm!PRIYA@9vTz$", "k7#Rm!Pri.ya@9vTz$"],
+    ids=["as entered", "capitals", "punctuation"],
+)
+def test_password_with_a_personal_word_is_not_good_enough(password):
+    assert check_strength(password).is_good_enough
+    assert not check_strength(password, DETAILS).is_good_enough
+
+
+@pytest.mark.parametrize(
+    "password",
+    ["k7#Rm!1403@vTz$", "k7#Rm!0314@vTz$", "k7#Rm!1994@vTz$", "k7#Rm!14-03@vTz$"],
+    ids=["day and month", "month and day", "year", "punctuation"],
+)
+def test_password_with_a_personal_date_is_not_good_enough(password):
+    assert check_strength(password).is_good_enough
+    assert not check_strength(password, DETAILS).is_good_enough
+
+
+@pytest.mark.parametrize(
+    ("password", "warning"),
+    [
+        ("k7#Rm!Priya@9vTz$", "It contains a word you entered."),
+        ("k7#Rm!1994@vTz$", "It contains a date you entered."),
+        ("PriyaSharma1994", "It contains a word and a date you entered."),
+    ],
+)
+def test_warning_says_which_kind_of_detail_was_found(password, warning):
+    assert check_strength(password, DETAILS).warning == warning
+
+
+def test_password_with_a_personal_detail_gets_a_tip_about_it():
+    tips = check_strength("PriyaSharma1994", DETAILS).tips
+
+    assert any("names, numbers or dates" in tip for tip in tips)
+
+
+def test_personal_word_with_swapped_characters_is_not_good_enough():
+    assert check_strength("Pr1y@Sh@rma").is_good_enough
+    assert not check_strength("Pr1y@Sh@rma", DETAILS).is_good_enough
+
+
+def test_password_without_personal_details_is_still_good_enough():
+    assert check_strength(RANDOM_PASSWORD, DETAILS).is_good_enough
+
+
+def test_personal_detail_does_not_raise_a_low_rating():
+    assert check_strength("priya", DETAILS).label == "Very weak"

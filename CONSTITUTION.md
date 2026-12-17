@@ -4,8 +4,9 @@ Principles that do not change from task to task. If a request, a rule or a piece
 conflicts with one of these, the principle wins. Changing one needs its own commit and an
 entry in [DECISIONS.md](DECISIONS.md).
 
-1. **Passwords are never kept.** No password, generated or typed, is written to a file, a
-   database, a log, an error message or a URL, or sent to another service.
+1. **Passwords and personal details are never kept.** No password, generated or typed, and no
+   personal detail the user enters is written to a file, a database, a log, an error message or
+   a URL, or sent to another service.
 2. **Randomness is secure.** Passwords come only from Python's `secrets` module, never from
    `random`.
 3. **Tests come first.** A behaviour starts as a failing test. The test is committed before
