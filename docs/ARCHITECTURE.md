@@ -5,7 +5,22 @@ Describes the code as it is, and is updated when the code changes. The plan is i
 
 ## Today
 
-No code yet.
+There is no page yet, only the logic for use case 1.
+
+| File in `password_tools/` | Holds |
+| --- | --- |
+| `password_options.py` | `PasswordOptions`: the length, the chosen types and the allowed symbols |
+| `password_generator.py` | `generate_password(options)` and the length limits |
+| `password_error.py` | `PasswordError`: input the user can correct |
+
+How a password is made:
+
+1. Refuse a length outside 8 to 64, or no chosen type.
+2. Pick one character of every chosen type, so none is missing.
+3. Fill up to the length from all chosen types together.
+4. Shuffle, so the types do not always come in the same order.
+
+All random choices come from `secrets`.
 
 ## Findings
 
@@ -19,4 +34,5 @@ Tried on 2026-12-17 with Python 3.12.
 
 ## Not verified
 
-Nothing has been run beyond the findings above.
+The allowed symbols are not checked yet: an empty list with "Symbols" chosen ends in an
+`IndexError`. Use case 2 adds the check.
