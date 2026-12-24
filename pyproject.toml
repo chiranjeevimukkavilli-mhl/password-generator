@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Generates passwords that follow a site's symbol rule and rates their strength."
 requires-python = ">=3.12"
 dependencies = [
-    "faker>=40.69.0",
+    "faker>=40.83.0",
     "streamlit>=1.68.0",
     "zxcvbn>=4.5.0",
 ]
